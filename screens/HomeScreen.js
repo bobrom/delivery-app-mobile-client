@@ -1,179 +1,248 @@
 import * as WebBrowser from 'expo-web-browser';
-import * as React from 'react';
-import { Image, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
+import React, { useEffect, useState } from 'react';
+import { StyleSheet, Text, ActivityIndicator, Image, View, ScrollView, TouchableHighlight, TextInput, Button, Modal, AsyncStorage} from 'react-native';
+import { connect } from 'react-redux';
 
 import { MonoText } from '../components/StyledText';
 
-export default function HomeScreen() {
-  return (
-    <View style={styles.container}>
-      <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
-        <View style={styles.welcomeContainer}>
-          <Image
-            source={
-              __DEV__
-                ? require('../assets/images/robot-dev.png')
-                : require('../assets/images/robot-prod.png')
-            }
-            style={styles.welcomeImage}
-          />
-        </View>
 
-        <View style={styles.getStartedContainer}>
-          <DevelopmentModeNotice />
+function HomeScreen(props) {
+  const [isLoading, setLoading] = useState(true);
+  const [data, setData] = useState([]);
+  const [modalVisible, setModalVisible] = useState(false);
+  function getProducts() {
+    fetch('https://2f0b7309.ngrok.io/api/products', {
+      method: 'GET',
+      headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer '+props.token
+      }
+    })
+    .then((response) => response.json())
+    .then((json) => {
+      json.forEach(element => element.amount = "1");
+      setData(json);
+    })
+    .catch((error) => {
+      console.error(error);
+    })
+    .finally(() => setLoading(false));
+  }
 
-          <Text style={styles.getStartedText}>Open up the code for this screen:</Text>
+  function addProductToCart(product) {
+    /*fetch('https://2f0b7309.ngrok.io/api/add-to-cart/'+id+'/'+amount, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer '+props.token
+      }
+    })
+      .then((response) => response.json())
+      .then((json) => {
+        setModalVisible(true);
+        console.log(json);
+      })
+      .catch((error) => {
+        console.error(error);
+      });*/
+    props.addToCart(product);
+    setModalVisible(true);
+  }
 
-          <View style={[styles.codeHighlightContainer, styles.homeScreenFilename]}>
-            <MonoText>screens/HomeScreen.js</MonoText>
+  useEffect(() => {
+    getProducts();
+  }, []);
+
+  if(isLoading) {
+    return <ActivityIndicator/>
+  } else {
+    return <View>
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => {
+          Alert.alert("Modal has been closed.");
+        }}
+      >
+        <View style={styles.centeredView}>
+          <View style={styles.modalView}>
+            <Text style={styles.modalText}>Товар успешно добавлен в корзину!</Text>
+            <TouchableHighlight
+              style={{ ...styles.openButton, backgroundColor: "#2196F3" }}
+              onPress={() => {
+                setModalVisible(!modalVisible);
+              }}
+            >
+              <Text style={styles.textStyle}>Продолжить</Text>
+            </TouchableHighlight>
+            <TouchableHighlight
+              style={{ ...styles.openButton, backgroundColor: "#2196F3" }}
+              onPress={() => {
+                setModalVisible(!modalVisible);
+                props.navigation.navigate('Cart');
+              }}
+            >
+              <Text style={styles.textStyle}>Перейти в корзину</Text>
+            </TouchableHighlight>
           </View>
-
-          <Text style={styles.getStartedText}>
-            Change any of the text, save the file, and your app will automatically reload.
-          </Text>
         </View>
-
-        <View style={styles.helpContainer}>
-          <TouchableOpacity onPress={handleHelpPress} style={styles.helpLink}>
-            <Text style={styles.helpLinkText}>Help, it didn’t automatically reload!</Text>
-          </TouchableOpacity>
-        </View>
-      </ScrollView>
-
-      <View style={styles.tabBarInfoContainer}>
-        <Text style={styles.tabBarInfoText}>This is a tab bar. You can edit it in:</Text>
-
-        <View style={[styles.codeHighlightContainer, styles.navigationFilename]}>
-          <MonoText style={styles.codeHighlightText}>navigation/BottomTabNavigator.js</MonoText>
-        </View>
-      </View>
+      </Modal>
+      <Products addProductToCart={addProductToCart} products={data}/>
     </View>
-  );
+  }
 }
-
 HomeScreen.navigationOptions = {
   header: null,
 };
 
-function DevelopmentModeNotice() {
-  if (__DEV__) {
-    const learnMoreButton = (
-      <Text onPress={handleLearnMorePress} style={styles.helpLinkText}>
-        Learn more
-      </Text>
-    );
+function Products(props) {
+  let productsList = props.products.map(product => (
+    <Product key={product.id} product={product} addProductToCart={props.addProductToCart}/>
+  ));
 
-    return (
-      <Text style={styles.developmentModeText}>
-        Development mode is enabled: your app will be slower but you can use useful development
-        tools. {learnMoreButton}
-      </Text>
-    );
-  } else {
-    return (
-      <Text style={styles.developmentModeText}>
-        You are not in development mode: your app will run at full speed.
-      </Text>
-    );
+  return <ScrollView>
+        {productsList}
+    </ScrollView>
+}
+
+
+function Product({ product, addProductToCart }) {
+  return (
+    <View style={styles.productContainer}>
+      <View style={styles.row}>
+        <View style={styles.col}>
+          <Image
+            style={styles.productImage}
+            source={{
+              uri: 'https://2f0b7309.ngrok.io/'+product.image,
+            }}
+          />
+        </View>
+        <View style={styles.col}>
+          <View style={styles.row}>
+            <View style={styles.col}>
+              <Text>{product.name}</Text>
+            </View>
+          </View>
+          <View style={styles.row}>
+            <View style={styles.col}>
+              <Text>Цена: {product.price} Р</Text>
+            </View>
+          </View>
+          <View style={styles.row}>
+            <View style={styles.col}>
+              <Text>Кол-во:</Text>
+            </View>
+            <View style={styles.col}>
+              <TextInput
+                style={styles.input}
+                keyboardType = 'numeric'
+                onChangeText = {(e)=> product.amount = e}
+                defaultValue={product.amount}
+              />
+            </View>
+          </View>
+        </View>
+      </View>
+      <View style={styles.btnBlock}>
+        <Button
+          title={'В корзину'}
+          style={{marginTop: 15}}
+          onPress={() => {
+            addProductToCart(product);
+          }}
+        />
+      </View>
+    </View>
+  );
+}
+function mapStateToProps(state) {
+  return {
+    token: state.token
   }
 }
 
-function handleLearnMorePress() {
-  WebBrowser.openBrowserAsync('https://docs.expo.io/versions/latest/workflow/development-mode/');
+function mapDispatchToProps(dispatch) {
+  return {
+    addToCart: (product) => dispatch({type: 'ADD_TO_CART', product: product})
+  }
 }
 
-function handleHelpPress() {
-  WebBrowser.openBrowserAsync(
-    'https://docs.expo.io/versions/latest/get-started/create-a-new-app/#making-your-first-change'
-  );
-}
+export default connect(mapStateToProps, mapDispatchToProps)(HomeScreen)
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  productContainer: {
+    padding: 15,
+    margin: 15,
     backgroundColor: '#fff',
+    alignItems: 'center'
   },
-  developmentModeText: {
-    marginBottom: 20,
-    color: 'rgba(0,0,0,0.4)',
-    fontSize: 14,
-    lineHeight: 19,
-    textAlign: 'center',
+  row: {
+    flexDirection: 'row'
   },
-  contentContainer: {
-    paddingTop: 30,
+  col: {
+
   },
-  welcomeContainer: {
-    alignItems: 'center',
-    marginTop: 10,
-    marginBottom: 20,
+  btnBlock: {
+    //display: 'block'
   },
-  welcomeImage: {
+  productName: {
+    //display: 'block'
+    //fontSize: 17,
+  },
+  productNum: {
+    //fontSize: 17,
+  },
+  productPrice: {
+    //display: 'block'
+    //fontSize: 17,
+  },
+  productImage: {
     width: 100,
-    height: 80,
-    resizeMode: 'contain',
-    marginTop: 3,
-    marginLeft: -10,
+    height: 100,
   },
-  getStartedContainer: {
-    alignItems: 'center',
-    marginHorizontal: 50,
+  input: {
+    borderWidth: 1,
+    borderColor: '#808080',
+    textAlign: 'center'
   },
-  homeScreenFilename: {
-    marginVertical: 7,
+  centeredView: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: 22
   },
-  codeHighlightText: {
-    color: 'rgba(96,100,109, 0.8)',
+  modalView: {
+    margin: 20,
+    backgroundColor: "white",
+    borderRadius: 20,
+    padding: 35,
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5
   },
-  codeHighlightContainer: {
-    backgroundColor: 'rgba(0,0,0,0.05)',
-    borderRadius: 3,
-    paddingHorizontal: 4,
+  openButton: {
+    backgroundColor: "#F194FF",
+    borderRadius: 20,
+    padding: 10,
+    elevation: 2
   },
-  getStartedText: {
-    fontSize: 17,
-    color: 'rgba(96,100,109, 1)',
-    lineHeight: 24,
-    textAlign: 'center',
+  textStyle: {
+    color: "white",
+    fontWeight: "bold",
+    textAlign: "center"
   },
-  tabBarInfoContainer: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    ...Platform.select({
-      ios: {
-        shadowColor: 'black',
-        shadowOffset: { width: 0, height: -3 },
-        shadowOpacity: 0.1,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 20,
-      },
-    }),
-    alignItems: 'center',
-    backgroundColor: '#fbfbfb',
-    paddingVertical: 20,
-  },
-  tabBarInfoText: {
-    fontSize: 17,
-    color: 'rgba(96,100,109, 1)',
-    textAlign: 'center',
-  },
-  navigationFilename: {
-    marginTop: 5,
-  },
-  helpContainer: {
-    marginTop: 15,
-    alignItems: 'center',
-  },
-  helpLink: {
-    paddingVertical: 15,
-  },
-  helpLinkText: {
-    fontSize: 14,
-    color: '#2e78b7',
-  },
+  modalText: {
+    marginBottom: 15,
+    textAlign: "center"
+  }
 });
