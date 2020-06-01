@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, ActivityIndicator, View, AsyncStorage, Image, Button, Modal, TouchableHighlight } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { connect } from 'react-redux';
+import env from '../env';
 
 import { MonoText } from '../components/StyledText';
 
@@ -11,7 +12,7 @@ function ConfirmOrderScreen(props) {
   const [data, setData] = useState([]);
   const [modalVisible, setModalVisible] = useState(false);
   function getCartProducts() {
-    fetch('https://2f0b7309.ngrok.io/api/cart-products', {
+    fetch(env.BASE_URL + '/api/cart-products', {
       method: 'GET',
       headers: {
         Accept: 'application/json',
@@ -37,7 +38,7 @@ function ConfirmOrderScreen(props) {
       }
     });
 
-    fetch('https://2f0b7309.ngrok.io/api/create-order', {
+    fetch(env.BASE_URL + '/api/create-order', {
       method: 'POST',
       headers: {
         Accept: 'application/json',

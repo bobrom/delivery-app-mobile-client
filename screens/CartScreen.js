@@ -2,6 +2,7 @@ import * as WebBrowser from 'expo-web-browser';
 import React, { useEffect, useState } from 'react';
 import { Platform, StyleSheet, Text, ScrollView, View, ActivityIndicator, AsyncStorage, Button, Image } from 'react-native';
 import { connect } from 'react-redux';
+import env from '../env';
 
 import { MonoText } from '../components/StyledText';
 
@@ -9,7 +10,7 @@ function CartScreen(props) {
   const [isLoading, setLoading] = useState(false);
   const [data, setData] = useState([]);
   function getCartProducts() {
-    fetch('https://2f0b7309.ngrok.io/api/cart-products', {
+    fetch(env.BASE_URL + '/api/cart-products', {
       method: 'GET',
       headers: {
         Accept: 'application/json',
@@ -28,7 +29,7 @@ function CartScreen(props) {
   }
 
   function removeProductFromCart(id) {
-    /*fetch('https://2f0b7309.ngrok.io/api/remove-from-cart/'+id, {
+    /*fetch(env.BASE_URL + '/api/remove-from-cart/'+id, {
       method: 'POST',
       headers: {
         Accept: 'application/json',

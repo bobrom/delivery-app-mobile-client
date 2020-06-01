@@ -1,6 +1,7 @@
 import React, {Component} from 'react';
 import { Alert, Button, StyleSheet, View, Image, Text, TextInput, AsyncStorage } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import env from '../../env';
 
 const storeData = async (value) => {
     try {
@@ -26,7 +27,7 @@ export default class Registration extends Component {
         this.setState({'error': false})
 
         const { name, email, password, password_confirmation } = this.state;
-            fetch('https://2f0b7309.ngrok.io/api/register', {
+            fetch(env.BASE_URL + '/api/register', {
                 method: 'POST',
                 headers: {
                     Accept: 'application/json',

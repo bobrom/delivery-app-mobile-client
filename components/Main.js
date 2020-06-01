@@ -14,13 +14,14 @@ import CreateOrderScreen from '../screens/CreateOrder';
 import ConfirmOrderScreen from '../screens/ConfirmOrder';
 import OrderScreen from '../screens/OrderScreen';
 import { connect } from 'react-redux';
+import env from '../env';
 
 function Main(props) {
   const [isLoading, setLoading] = useState(true);
   const isLoadingComplete = useCachedResources();
 
   function getUserInfo(token) {
-    fetch('https://2f0b7309.ngrok.io/api/user', {
+    fetch(env.BASE_URL + '/api/user', {
       method: 'GET',
       headers: {
         Accept: 'application/json',
@@ -51,7 +52,7 @@ function Main(props) {
 
 
   function logout(token) {
-    fetch(API_DOMAIN+'/api/logout', {
+    fetch(env.BASE_URL + '/api/logout', {
       method: 'POST',
       headers: {
         Accept: 'application/json',

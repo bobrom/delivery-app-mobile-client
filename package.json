@@ -6,7 +6,10 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "eject": "expo eject",
-    "test": "jest --watchAll"
+    "test": "jest --watchAll",
+    "set-stage": "echo export default 'stage'> active.env.js",
+    "set-prod": "echo export default 'prod'> active.env.js",
+    "set-dev": "echo export default 'dev'> active.env.js"
   },
   "jest": {
     "preset": "jest-expo"

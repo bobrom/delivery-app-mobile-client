@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Image, StyleSheet, Text, ActivityIndicator, View, FlatList, Button, AsyncStorage} from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { connect } from 'react-redux';
+import env from '../env';
 
 import { MonoText } from '../components/StyledText';
 
@@ -14,7 +15,7 @@ const statusTypes = {
 function OrdersScreen(props) {
   const [isLoading, setLoading] = useState(true);
   function getOrders() {
-    fetch('https://2f0b7309.ngrok.io/api/orders', {
+    fetch(env.BASE_URL + '/api/orders', {
       method: 'GET',
       headers: {
         Accept: 'application/json',

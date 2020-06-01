@@ -2,6 +2,7 @@ import * as WebBrowser from 'expo-web-browser';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, ActivityIndicator, Image, View, ScrollView, TouchableHighlight, TextInput, Button, Modal, AsyncStorage} from 'react-native';
 import { connect } from 'react-redux';
+import env from '../env';
 
 import { MonoText } from '../components/StyledText';
 
@@ -11,7 +12,7 @@ function HomeScreen(props) {
   const [data, setData] = useState([]);
   const [modalVisible, setModalVisible] = useState(false);
   function getProducts() {
-    fetch('https://2f0b7309.ngrok.io/api/products', {
+    fetch(env.BASE_URL + '/api/products', {
       method: 'GET',
       headers: {
           Accept: 'application/json',
@@ -31,7 +32,7 @@ function HomeScreen(props) {
   }
 
   function addProductToCart(product) {
-    /*fetch('https://2f0b7309.ngrok.io/api/add-to-cart/'+id+'/'+amount, {
+    /*fetch(env.BASE_URL + '/api/add-to-cart/'+id+'/'+amount, {
       method: 'POST',
       headers: {
         Accept: 'application/json',

@@ -2,6 +2,7 @@ import * as WebBrowser from 'expo-web-browser';
 import React, { useEffect, useState } from 'react';
 import { Image, StyleSheet, Text, ActivityIndicator, View, ScrollView, Button, AsyncStorage} from 'react-native';
 import { connect } from 'react-redux';
+import env from '../env';
 
 const statusTypes = {
   1: 'Принят',
@@ -12,7 +13,7 @@ function OrdersScreen(props) {
   const [isLoading, setLoading] = useState(true);
   const [data, setData] = useState([]);
   function getOrder(id) {
-    fetch('https://2f0b7309.ngrok.io/api/order/'+id, {
+    fetch(env.BASE_URL + '/api/order/'+id, {
       method: 'GET',
       headers: {
         Accept: 'application/json',

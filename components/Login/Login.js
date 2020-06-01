@@ -2,6 +2,7 @@ import React, {Component} from 'react';
 import { Alert, Button, StyleSheet, View, Image, Text, TextInput, AsyncStorage } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { connect } from 'react-redux';
+import env from '../../env';
 
 
 const storeData = async (value) => {
@@ -30,7 +31,7 @@ class Login extends Component {
         console.log(this.props);
 
         const { email, password } = this.state;
-            fetch('https://2f0b7309.ngrok.io/api/login', {
+            fetch(env.BASE_URL + '/api/login', {
                 method: 'POST',
                 headers: {
                     Accept: 'application/json',
