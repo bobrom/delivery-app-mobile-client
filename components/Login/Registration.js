@@ -1,33 +1,25 @@
-import React, { Component } from 'react';
-import { Alert, Button, StyleSheet, View, Image, Text, TextInput } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, { useState } from 'react';
+import { Button, StyleSheet, View, Image, Text, TextInput } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import env from '../../env';
 
-const storeData = async (value) => {
-    try {
-        await AsyncStorage.setItem('authToken', value);
-    } catch (e) {
-        // saving error
-    }
-}
-export default class Registration extends Component {
-    constructor(props) {
-        super(props);
+const Registration = () => {
+    const [name, setName] = useState('')
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
+    const [passConfiramation, setPassConfiramation] = useState('')
+    const [error, setError] = useState(false)
 
-        this.state = {
-            name: '',
-            email: '',
-            password: '',
-            password_confirmation: '',
-            error: false
-        };
-    }
+    const inputRefs = [
+        React.createRef(),
+        React.createRef(),
+        React.createRef(),
+    ]
 
-    onRegister(navigation) {
-        this.setState({ 'error': false })
+    const navigation = useNavigation();
 
-        const { name, email, password, password_confirmation } = this.state;
+    const onRegister = () => {
+        setError(false)
         fetch(env.BASE_URL + '/api/register', {
             method: 'POST',
             headers: {
@@ -35,17 +27,17 @@ export default class Registration extends Component {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                name: name,
-                email: email,
-                password: password,
-                password_confirmation: password_confirmation
+                name,
+                email,
+                password,
+                password_confirmation: passConfiramation
             })
         })
             .then((response) => response.json())
             .then((json) => {
                 console.log(json);
                 if (json.errors) {
-                    this.setState({ 'error': json.message })
+                    setError(json.message)
                 } else {
                     navigation.navigate('Root');
                 }
@@ -55,80 +47,84 @@ export default class Registration extends Component {
             });
     }
 
-    toLogin(navigation) {
+    const toLogin = () => {
         navigation.navigate('Root');
     }
 
-    render() {
-        return (
-            <View style={styles.container}>
-                <View style={styles.logoContainer}>
-                    <Image
-                        style={styles.logo}
-                        source={require('../../assets/images/axeta_logo_white.png')}
-                    />
-                    <Text style={styles.title}>Регистрация</Text>
-                </View>
-                <View style={styles.formContainer}>
-                    <TextInput
-                        placeholder="Имя"
-                        placeholderTextColor="#fff"
-                        returnKeyType="next"
-                        onSubmitEditing={() => this.emailInput.focus()}
-                        value={this.state.name}
-                        onChangeText={(name) => this.setState({ name })}
-                        style={styles.input}
-                    />
-                    <TextInput
-                        placeholder="Email"
-                        placeholderTextColor="#fff"
-                        returnKeyType="next"
-                        onSubmitEditing={() => this.passwordInput.focus()}
-                        keyboardType="email-address"
-                        autoCapitalize="none"
-                        autoCorrect={false}
-                        value={this.state.email}
-                        onChangeText={(email) => this.setState({ email })}
-                        style={styles.input}
-                        ref={(input) => this.emailInput = input}
-                    />
-                    <TextInput
-                        placeholder="Пароль"
-                        placeholderTextColor="#fff"
-                        returnKeyType="next"
-                        secureTextEntry
-                        onSubmitEditing={() => this.repeatPasswordInput.focus()}
-                        value={this.state.password}
-                        onChangeText={(password) => this.setState({ password })}
-                        style={styles.input}
-                        ref={(input) => this.passwordInput = input}
-                    />
-                    <TextInput
-                        placeholder="Подтвердите пароль"
-                        placeholderTextColor="#fff"
-                        returnKeyType="go"
-                        secureTextEntry
-                        value={this.state.password_confirmation}
-                        onChangeText={(password_confirmation) => this.setState({ password_confirmation })}
-                        style={styles.input}
-                        ref={(input) => this.repeatPasswordInput = input}
-                    />
-                    {this.state.error && <Text style={styles.error}>{this.state.error}</Text>}
-                    <Button
-                        title={'Зарегестрироваться'}
-                        style={styles.input}
-                        onPress={this.onRegister.bind(this, this.props.navigation)}
-                    />
-                    <Button
-                        title={'Назад'}
-                        style={styles.input}
-                        onPress={this.toLogin.bind(this, this.props.navigation)}
-                    />
-                </View>
-            </View>
-        )
+    const goNextInput = (index) => {
+        inputRefs[index].current.focus()
     }
+
+    return (
+        <View style={styles.container}>
+            <View style={styles.logoContainer}>
+                <Image
+                    style={styles.logo}
+                    source={require('../../assets/images/axeta_logo_white.png')}
+                />
+                <Text style={styles.title}>Регистрация</Text>
+            </View>
+            <View style={styles.formContainer}>
+                <TextInput
+                    placeholder="Имя"
+                    placeholderTextColor="#fff"
+                    returnKeyType="next"
+                    onSubmitEditing={() => goNextInput(0)}
+                    value={name}
+                    onChangeText={(name) => setName(name)}
+                    style={styles.input}
+                />
+                <TextInput
+                    placeholder="Email"
+                    placeholderTextColor="#fff"
+                    returnKeyType="next"
+                    onSubmitEditing={() => goNextInput(1)}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    value={email}
+                    onChangeText={(email) => setEmail(email)}
+                    style={styles.input}
+                    ref={inputRefs[0]}
+                />
+                <TextInput
+                    placeholder="Пароль"
+                    placeholderTextColor="#fff"
+                    returnKeyType="next"
+                    secureTextEntry
+                    onSubmitEditing={() => goNextInput(2)}
+                    value={password}
+                    onChangeText={(password) => setPassword(password)}
+                    style={styles.input}
+                    ref={inputRefs[1]}
+                />
+                <TextInput
+                    placeholder="Подтвердите пароль"
+                    placeholderTextColor="#fff"
+                    returnKeyType="go"
+                    secureTextEntry
+                    value={passConfiramation}
+                    onChangeText={(confValue) => setPassConfiramation(confValue)}
+                    style={styles.input}
+                    ref={inputRefs[2]}
+                />
+                {error && <Text style={styles.error}>{error}</Text>}
+                <Button
+                    title={'Зарегистрироваться'}
+                    style={styles.input}
+                    onPress={onRegister}
+                />
+                <Button
+                    title={'Назад'}
+                    style={styles.input}
+                    onPress={toLogin}
+                />
+            </View>
+        </View>
+    )
 }
+
+export default Registration
 
 const styles = StyleSheet.create({
     container: {
