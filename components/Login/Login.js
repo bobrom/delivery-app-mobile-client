@@ -1,7 +1,10 @@
-import React, {Component} from 'react';
-import { Alert, Button, StyleSheet, View, Image, Text, TextInput, AsyncStorage } from 'react-native';
+import React, { useState } from 'react';
+import { useDispatch } from 'react-redux'
+import { Button, StyleSheet, View, Image, Text, TextInput } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useFocus } from '../../hooks/useFocus'
 import { useNavigation } from '@react-navigation/native';
-import { connect } from 'react-redux';
+import { tokenSlice } from '../../redux/reducers/tokenSlice'
 import env from '../../env';
 
 
@@ -13,43 +16,37 @@ const storeData = async (value) => {
     }
 }
 
-class Login extends Component {
-    constructor(props) {
-        super(props);
+export const Login = () => {
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
+    const [error, setError] = useState(false)
+    const [lastRefresh, setLastRefresh] = useState(Date(Date.now()).toString())
 
-        this.state = {
-            email: '',
-            password: '',
-            error: false,
-			      lastRefresh: Date(Date.now()).toString(),
-        };
-    }
+    const [inputRef, setInputFocus] = useFocus()
+    const dispatch = useDispatch()
 
-    onLogin() {
-        let self = this;
-        this.setState({'error': false})
-        console.log(this.props);
+    const navigation = useNavigation();
 
-        const { email, password } = this.state;
-            fetch(env.BASE_URL + '/api/login', {
-                method: 'POST',
-                headers: {
-                    Accept: 'application/json',
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    email: email,
-                    password: password
-                })
+    const onLogin = () => {
+        setError(false)
+        fetch(env.BASE_URL + '/api/login', {
+            method: 'POST',
+            headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                email,
+                password
             })
+        })
             .then((response) => response.json())
             .then((json) => {
-                if(json.errors) {
-                    this.setState({'error': json.message})
+                if (json.errors) {
+                    setError(json.message)
                 } else {
                     storeData(json.token);
-                    this.props.setToken(json.token);
-					          console.log(this.props);
+                    dispatch(tokenSlice.actions.setToken(json.token))
                 }
             })
             .catch((error) => {
@@ -57,73 +54,59 @@ class Login extends Component {
             });
     }
 
-    toRegistration(navigation) {
+    const toRegistration = () => {
         navigation.navigate('Registration');
     }
 
-    render() {
-        return (
-            <View style={styles.container}>
-                <View style={styles.logoContainer}>
-                    <Image
-                        style={styles.logo}
-                        source={require('../../assets/images/axeta_logo_white.png')}
-                    />
-                    <Text style={styles.title}>Пройдите авторизацию что-бы использовать приложение</Text>
-                </View>
-                <View style={styles.formContainer}>
-                    <TextInput
-                        placeholder="Email"
-                        placeholderTextColor="#fff"
-                        returnKeyType="next"
-                        onSubmitEditing={() => this.passwordInput.focus()}
-                        keyboardType="email-address"
-                        autoCapitalize="none"
-                        autoCorrect={false}
-                        value={this.state.email}
-                        onChangeText={(email) => this.setState({ email })}
-                        style={styles.input}
-                    />
-                    <TextInput
-                        placeholder="Password"
-                        placeholderTextColor="#fff"
-                        returnKeyType="go"
-                        secureTextEntry
-                        value={this.state.password}
-                        onChangeText={(password) => this.setState({ password })}
-                        style={styles.input}
-                        ref={(input) => this.passwordInput = input}
-                    />
-                    {this.state.error && <Text style={styles.error}>{this.state.error}</Text>}
-                    <Button
-                        title={'Войти'}
-                        buttonStyle={styles.input}
-                        onPress={this.onLogin.bind(this)}
-                    />
-                    <Button
-                        title={'Зарегистрироваться'}
-                        buttonStyle={styles.input}
-                        onPress={this.toRegistration.bind(this, this.props.navigation)}
-                    />
-                </View>
+    return (
+        <View style={styles.container}>
+            <View style={styles.logoContainer}>
+                <Image
+                    style={styles.logo}
+                    source={require('../../assets/images/axeta_logo_white.png')}
+                />
+                <Text style={styles.title}>Пройдите авторизацию что-бы использовать приложение</Text>
             </View>
-        )
-    }
+            <View style={styles.formContainer}>
+                <TextInput
+                    placeholder="Email"
+                    placeholderTextColor="#fff"
+                    returnKeyType="next"
+                    onSubmitEditing={setInputFocus}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    value={email}
+                    onChangeText={(email) => setEmail(email)}
+                    style={styles.input}
+                />
+                <TextInput
+                    placeholder="Password"
+                    placeholderTextColor="#fff"
+                    returnKeyType="go"
+                    secureTextEntry
+                    value={password}
+                    onChangeText={(password) => setPassword(password)}
+                    style={styles.input}
+                    ref={inputRef}
+                />
+                {error && <Text style={styles.error}>{error}</Text>}
+                <Button
+                    title={'Войти'}
+                    buttonStyle={styles.input}
+                    onPress={onLogin}
+                />
+                <Button
+                    title={'Зарегистрироваться'}
+                    buttonStyle={styles.input}
+                    onPress={toRegistration}
+                />
+            </View>
+        </View>
+    )
 }
 
-function mapStateToProps(state) {
-  return {
-      token: state.token
-  }
-}
-
-function mapDispatchToProps(dispatch) {
-  return {
-      setToken: (token) => dispatch({type: 'SET_TOKEN', value: token})
-  }
-}
-
-export default connect(mapStateToProps, mapDispatchToProps)(Login)
+export default Login
 
 const styles = StyleSheet.create({
     container: {

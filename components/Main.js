@@ -1,8 +1,8 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Platform, StatusBar, StyleSheet, View, Text, Button, AsyncStorage } from 'react-native';
-import * as SecureStore from 'expo-secure-store';
+import { ActivityIndicator, Platform, StatusBar, StyleSheet, View, Text, Button } from 'react-native';
+import { getToken, logout } from '../redux/reducers/tokenSlice'
 import useCachedResources from '../hooks/useCachedResources';
 import BottomTabNavigator from '../navigation/BottomTabNavigator';
 import LinkingConfiguration from '../navigation/LinkingConfiguration';
@@ -13,168 +13,100 @@ import Registration from './Login/Registration';
 import CreateOrderScreen from '../screens/CreateOrder';
 import ConfirmOrderScreen from '../screens/ConfirmOrder';
 import OrderScreen from '../screens/OrderScreen';
-import { connect } from 'react-redux';
-import env from '../env';
+import { useDispatch, useSelector } from 'react-redux';
 
-function Main(props) {
-  const [isLoading, setLoading] = useState(true);
+function Main() {
+  const [isLoading, setLoading] = useState(false);
   const isLoadingComplete = useCachedResources();
-
-  function getUserInfo(token) {
-    fetch(env.BASE_URL + '/api/user', {
-      method: 'GET',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        Authorization: 'Bearer '+token
-      }
-    })
-      .then((response) =>
-        props.setToken(token)
-      )
-      .catch((error) => {
-        console.error(error);
-      })
-      .finally(() => setLoading(false));
-  }
-
-  async function getToken() {
-    try {
-      const value = await AsyncStorage.getItem('authToken');
-      console.log(value);
-      if(value) {
-        getUserInfo(value);
-      }
-    } catch(e) {
-      // error reading value
-    }
-  }
-
-
-  function logout(token) {
-    fetch(env.BASE_URL + '/api/logout', {
-      method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        Authorization: 'Bearer '+token
-      }
-    })
-      .then((response) => response.json())
-      .then((json) => {
-        AsyncStorage.setItem('authToken', false);
-        props.removeToken();
-      })
-      .catch((error) => {
-        console.error(error);
-      });
-  }
+  const dispatch = useDispatch()
+  const token = useSelector((state) => state.tokenSlice.token)
+  // const products = useSelector((state) => state.products)
 
   useEffect(() => {
-    getToken();
+    setLoading(true)
+    dispatch(getToken())
+      .finally(() => setLoading(false))
   }, []);
 
   return !isLoadingComplete ? null :
-    isLoading ? <ActivityIndicator/> :
-    !props.token ? (
-      <View style={styles.container}>
-        {Platform.OS === 'ios' && <StatusBar barStyle="dark-content" />}
-        <NavigationContainer linking={LinkingConfiguration}>
-          <Stack.Navigator>
-            <Stack.Screen name="Root" component={Login} />
-            <Stack.Screen name="Registration" component={Registration} />
-          </Stack.Navigator>
-        </NavigationContainer>
-      </View>
-    ) : (
-      <View style={styles.container}>
-        {Platform.OS === 'ios' && <StatusBar barStyle="dark-content" />}
-        <NavigationContainer linking={LinkingConfiguration}>
-          <Stack.Navigator>
-            <Stack.Screen name="Root" component={BottomTabNavigator}
-                          options={{
-                            headerRight: () => (
-                              <View style={styles.logoutBtn}>
-                                <Button
-                                  title="Выход"
-                                  onPress={() => {
-                                    logout(props.token)
-                                  }}
-                                />
-                              </View>
-                            ),
-                          }}/>
-            <Stack.Screen
-              name="CreateOrder"
-              component={CreateOrderScreen}
-              options={{
-                title: 'Оформление заказа',
-                headerRight: () => (
-                  <View style={styles.logoutBtn}>
-                    <Button
-                      title="Выход"
-                      onPress={() => {
-                        logout(props.token)
-                      }}
-                    />
-                  </View>
-                ),
-              }}
-            />
-            <Stack.Screen
-              name="ConfirmOrder"
-              component={ConfirmOrderScreen}
-              options={{
-                title: 'Подтверждение заказа',
-                headerRight: () => (
-                  <View style={styles.logoutBtn}>
-                    <Button
-                      title="Выход"
-                      onPress={() => {
-                        logout(props.token)
-                      }}
-                    />
-                  </View>
-                ),
-              }}
-            />
-            <Stack.Screen
-              name="Order"
-              component={OrderScreen}
-              options={{
-                title: 'Просмотр заказа',
-                headerRight: () => (
-                  <View style={styles.logoutBtn}>
-                    <Button
-                      title="Выход"
-                      onPress={() => {
-                        logout(props.token)
-                      }}
-                    />
-                  </View>
-                ),
-              }}
-            />
-          </Stack.Navigator>
-        </NavigationContainer>
-      </View>
-    );
+    isLoading ? <ActivityIndicator /> :
+      !token ? (
+        <View style={styles.container}>
+          {Platform.OS === 'ios' && <StatusBar barStyle="dark-content" />}
+          <NavigationContainer linking={LinkingConfiguration}>
+            <Stack.Navigator>
+              <Stack.Screen name="Root" component={Login} />
+              <Stack.Screen name="Registration" component={Registration} />
+            </Stack.Navigator>
+          </NavigationContainer>
+        </View>
+      ) : (
+        <View style={styles.container}>
+          {Platform.OS === 'ios' && <StatusBar barStyle="dark-content" />}
+          <NavigationContainer linking={LinkingConfiguration}>
+            <Stack.Navigator>
+              <Stack.Screen name="Root" component={BottomTabNavigator}
+                options={{
+                  headerRight: () => (
+                    <View style={styles.logoutBtn}>
+                      <Button
+                        title="Выход"
+                        onPress={() => dispatch(logout())}
+                      />
+                    </View>
+                  ),
+                }} />
+              <Stack.Screen
+                name="CreateOrder"
+                component={CreateOrderScreen}
+                options={{
+                  title: 'Оформление заказа',
+                  headerRight: () => (
+                    <View style={styles.logoutBtn}>
+                      <Button
+                        title="Выход"
+                        onPress={() => dispatch(logout())}
+                      />
+                    </View>
+                  ),
+                }}
+              />
+              <Stack.Screen
+                name="ConfirmOrder"
+                component={ConfirmOrderScreen}
+                options={{
+                  title: 'Подтверждение заказа',
+                  headerRight: () => (
+                    <View style={styles.logoutBtn}>
+                      <Button
+                        title="Выход"
+                        onPress={() => dispatch(logout())}
+                      />
+                    </View>
+                  ),
+                }}
+              />
+              <Stack.Screen
+                name="Order"
+                component={OrderScreen}
+                options={{
+                  title: 'Просмотр заказа',
+                  headerRight: () => (
+                    <View style={styles.logoutBtn}>
+                      <Button
+                        title="Выход"
+                        onPress={() => dispatch(logout())}
+                      />
+                    </View>
+                  ),
+                }}
+              />
+            </Stack.Navigator>
+          </NavigationContainer>
+        </View>
+      );
 }
-
-function mapStateToProps(state) {
-  return {
-    cartProducts: state.cartProducts,
-    token: state.token
-  }
-}
-
-function mapDispatchToProps(dispatch) {
-  return {
-    removeToken: () => dispatch({type: 'REMOVE_TOKEN'}),
-    setToken: (token) => dispatch({type: 'SET_TOKEN', value: token})
-  }
-}
-export default connect(mapStateToProps, mapDispatchToProps)(Main)
+export default Main
 
 const styles = StyleSheet.create({
   container: {

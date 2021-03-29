@@ -1,5 +1,6 @@
-import React, {Component} from 'react';
-import { Alert, Button, StyleSheet, View, Image, Text, TextInput, AsyncStorage } from 'react-native';
+import React, { Component } from 'react';
+import { Alert, Button, StyleSheet, View, Image, Text, TextInput } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation } from '@react-navigation/native';
 import env from '../../env';
 
@@ -24,27 +25,27 @@ export default class Registration extends Component {
     }
 
     onRegister(navigation) {
-        this.setState({'error': false})
+        this.setState({ 'error': false })
 
         const { name, email, password, password_confirmation } = this.state;
-            fetch(env.BASE_URL + '/api/register', {
-                method: 'POST',
-                headers: {
-                    Accept: 'application/json',
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    name: name,
-                    email: email,
-                    password: password,
-                    password_confirmation: password_confirmation
-                })
+        fetch(env.BASE_URL + '/api/register', {
+            method: 'POST',
+            headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                name: name,
+                email: email,
+                password: password,
+                password_confirmation: password_confirmation
             })
+        })
             .then((response) => response.json())
             .then((json) => {
                 console.log(json);
-                if(json.errors) {
-                    this.setState({'error': json.message})
+                if (json.errors) {
+                    this.setState({ 'error': json.message })
                 } else {
                     navigation.navigate('Root');
                 }
@@ -107,7 +108,7 @@ export default class Registration extends Component {
                         placeholderTextColor="#fff"
                         returnKeyType="go"
                         secureTextEntry
-                        value={this.state.password_confirmation }
+                        value={this.state.password_confirmation}
                         onChangeText={(password_confirmation) => this.setState({ password_confirmation })}
                         style={styles.input}
                         ref={(input) => this.repeatPasswordInput = input}
@@ -119,9 +120,9 @@ export default class Registration extends Component {
                         onPress={this.onRegister.bind(this, this.props.navigation)}
                     />
                     <Button
-                      title={'Назад'}
-                      style={styles.input}
-                      onPress={this.toLogin.bind(this, this.props.navigation)}
+                        title={'Назад'}
+                        style={styles.input}
+                        onPress={this.toLogin.bind(this, this.props.navigation)}
                     />
                 </View>
             </View>

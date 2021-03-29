@@ -10,7 +10,8 @@ const envs = {
     BASE_URL: "https://c74dd5350576.ngrok.io"
   },
   dev: {
-    BASE_URL: "https://c74dd5350576.ngrok.io"
+    // BASE_URL: "https://c74dd5350576.ngrok.io"
+    BASE_URL: "http://fc3bea62978f.ngrok.io"
   },
 };
 
