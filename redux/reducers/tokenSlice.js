@@ -22,6 +22,7 @@ export const tokenSlice = createSlice({
 export const logout = () => async (dispatch) => {
   try {
     await api.logoutRequest()
+    await AsyncStorage.setItem('authToken', (false).toString());
     dispatch(tokenSlice.actions.removeToken())
   } catch (error) {
     console.error(error);

@@ -2,12 +2,13 @@ import React, { useState } from 'react';
 import { Button, StyleSheet, View, Image, Text, TextInput } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import env from '../../env';
+import { api } from '../../api/api';
 
 const Registration = () => {
     const [name, setName] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
-    const [passConfiramation, setPassConfiramation] = useState('')
+    const [passConfirmation, setPassConfirmation] = useState('')
     const [error, setError] = useState(false)
 
     const inputRefs = [
@@ -20,31 +21,14 @@ const Registration = () => {
 
     const onRegister = () => {
         setError(false)
-        fetch(env.BASE_URL + '/api/register', {
-            method: 'POST',
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                name,
-                email,
-                password,
-                password_confirmation: passConfiramation
-            })
-        })
-            .then((response) => response.json())
+        api.registrationRequest(name, email, password, passConfirmation)
             .then((json) => {
-                console.log(json);
                 if (json.errors) {
                     setError(json.message)
                 } else {
                     navigation.navigate('Root');
                 }
             })
-            .catch((error) => {
-                console.error(error);
-            });
     }
 
     const toLogin = () => {
@@ -103,8 +87,8 @@ const Registration = () => {
                     placeholderTextColor="#fff"
                     returnKeyType="go"
                     secureTextEntry
-                    value={passConfiramation}
-                    onChangeText={(confValue) => setPassConfiramation(confValue)}
+                    value={passConfirmation}
+                    onChangeText={(confValue) => setPassConfirmation(confValue)}
                     style={styles.input}
                     ref={inputRefs[2]}
                 />

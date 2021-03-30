@@ -6,6 +6,7 @@ import { useFocus } from '../../hooks/useFocus'
 import { useNavigation } from '@react-navigation/native';
 import { tokenSlice } from '../../redux/reducers/tokenSlice'
 import env from '../../env';
+import { api } from '../../api/api';
 
 
 const storeData = async (value) => {
@@ -17,10 +18,9 @@ const storeData = async (value) => {
 }
 
 export const Login = () => {
-    const [email, setEmail] = useState('')
-    const [password, setPassword] = useState('')
+    const [email, setEmail] = useState('test2@mail.ru')
+    const [password, setPassword] = useState('123456')
     const [error, setError] = useState(false)
-    const [lastRefresh, setLastRefresh] = useState(Date(Date.now()).toString())
 
     const [inputRef, setInputFocus] = useFocus()
     const dispatch = useDispatch()
@@ -29,18 +29,7 @@ export const Login = () => {
 
     const onLogin = () => {
         setError(false)
-        fetch(env.BASE_URL + '/api/login', {
-            method: 'POST',
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                email,
-                password
-            })
-        })
-            .then((response) => response.json())
+        api.loginRequest(email, password)
             .then((json) => {
                 if (json.errors) {
                     setError(json.message)
@@ -49,9 +38,6 @@ export const Login = () => {
                     dispatch(tokenSlice.actions.setToken(json.token))
                 }
             })
-            .catch((error) => {
-                console.error(error);
-            });
     }
 
     const toRegistration = () => {

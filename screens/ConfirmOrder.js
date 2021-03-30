@@ -17,7 +17,7 @@ function ConfirmOrderScreen(props) {
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
-        Authorization: 'Bearer '+props.token
+        Authorization: 'Bearer ' + props.token
       }
     })
       .then((response) => response.json())
@@ -43,7 +43,7 @@ function ConfirmOrderScreen(props) {
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
-        Authorization: 'Bearer '+props.token
+        Authorization: 'Bearer ' + props.token
       },
       body: JSON.stringify({
         products: ids,
@@ -52,7 +52,6 @@ function ConfirmOrderScreen(props) {
     })
       .then((response) => response.json())
       .then((json) => {
-        console.log(json);
         props.clearCart();
         props.addOrder(json);
         setModalVisible(true);
@@ -66,8 +65,8 @@ function ConfirmOrderScreen(props) {
     getCartProducts();
   }, []);
 
-  if(isLoading) {
-    return <ActivityIndicator/>
+  if (isLoading) {
+    return <ActivityIndicator />
   } else {
     return <View>
       <Modal
@@ -93,7 +92,7 @@ function ConfirmOrderScreen(props) {
           </View>
         </View>
       </Modal>
-      <Products products={data} navigation={props.navigation} address={props.route.params.address} createOrder={createOrder}/>
+      <Products products={data} navigation={props.navigation} address={props.route.params.address} createOrder={createOrder} />
     </View>
   }
 }
@@ -105,21 +104,21 @@ ConfirmOrderScreen.navigationOptions = {
 
 function Products(props) {
   let productsList = props.products.map(product => (
-    <Product product={product}/>
+    <Product product={product} />
   ));
   return <ScrollView>
-      {productsList}
-      <View style={styles.addressTextContainer}>
-        <Text style={styles.addressText}>Указанный вами адрес доставки: {props.address}</Text>
-      </View>
-      <View>
-        <Button
-          title={'Подтвердить заказ'}
-          onPress={() => {
-            props.createOrder(props.address)
-          }}
-        />
-      </View>
+    {productsList}
+    <View style={styles.addressTextContainer}>
+      <Text style={styles.addressText}>Указанный вами адрес доставки: {props.address}</Text>
+    </View>
+    <View>
+      <Button
+        title={'Подтвердить заказ'}
+        onPress={() => {
+          props.createOrder(props.address)
+        }}
+      />
+    </View>
   </ScrollView>
 }
 
@@ -131,7 +130,7 @@ function Product({ product }) {
         <View style={styles.col}>
           <Image
             source={{
-              uri: 'https://2f0b7309.ngrok.io/'+product.image,
+              uri: 'https://2f0b7309.ngrok.io/' + product.image,
             }}
             style={styles.productImage}
           />
@@ -173,8 +172,8 @@ function mapStateToProps(state) {
 
 function mapDispatchToProps(dispatch) {
   return {
-    clearCart: (order) => dispatch({type: 'CLEAR_CART'}),
-    addOrder: (order) => dispatch({type: 'ADD_ORDER', order: order}),
+    clearCart: (order) => dispatch({ type: 'CLEAR_CART' }),
+    addOrder: (order) => dispatch({ type: 'ADD_ORDER', order: order }),
   }
 }
 export default connect(mapStateToProps, mapDispatchToProps)(ConfirmOrderScreen)

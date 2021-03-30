@@ -2,12 +2,12 @@ import React from 'react'
 import { Platform, StatusBar, View, Button, StyleSheet } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import CreateOrderScreen from '../screens/CreateOrder';
-import ConfirmOrderScreen from '../screens/ConfirmOrder';
-import OrderScreen from '../screens/OrderScreen';
-import { logout } from '../redux/reducers/tokenSlice'
-import BottomTabNavigator from '../navigation/BottomTabNavigator';
-import LinkingConfiguration from '../navigation/LinkingConfiguration';
+import CreateOrderScreen from '../../screens/CreateOrder';
+import ConfirmOrderScreen from '../../screens/ConfirmOrder';
+import OrderScreen from '../../screens/OrderScreen';
+import { logout } from '../../redux/reducers/tokenSlice'
+import BottomTabNavigator from '../../navigation/BottomTabNavigator';
+import LinkingConfiguration from '../../navigation/LinkingConfiguration';
 import { useDispatch } from 'react-redux';
 
 const Stack = createStackNavigator();
