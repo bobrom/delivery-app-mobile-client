@@ -28,7 +28,6 @@ export const cartSlice = createSlice({
       }
     },
     removeFromCart(state, action) {
-      console.log('123')
       state.cartProducts.forEach((value, index) => {
         if (action.payload === value.id) {
           state.cartProducts.splice(index, 1);

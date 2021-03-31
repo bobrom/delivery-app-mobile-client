@@ -81,5 +81,21 @@ export const api = {
     } catch (error) {
       console.error(error);
     }
+  },
+  getOrdersRequest: async (token) => {
+    try {
+      const response = await fetch(env.BASE_URL + '/api/orders', {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + token
+        }
+      })
+      return await response.json()
+    }
+    catch (error) {
+      console.error(error);
+    }
   }
 }

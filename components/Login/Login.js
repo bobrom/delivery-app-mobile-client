@@ -1,21 +1,11 @@
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux'
 import { Button, StyleSheet, View, Image, Text, TextInput } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocus } from '../../hooks/useFocus'
 import { useNavigation } from '@react-navigation/native';
 import { tokenSlice } from '../../redux/reducers/tokenSlice'
-import env from '../../env';
 import { api } from '../../api/api';
-
-
-const storeData = async (value) => {
-    try {
-        await AsyncStorage.setItem('authToken', value);
-    } catch (e) {
-        // saving error
-    }
-}
+import { storeData } from '../../helpers/storeData'
 
 export const Login = () => {
     const [email, setEmail] = useState('test2@mail.ru')

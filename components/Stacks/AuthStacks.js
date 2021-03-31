@@ -3,15 +3,12 @@ import { Platform, StatusBar, View, Button, StyleSheet } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import LinkingConfiguration from '../../navigation/LinkingConfiguration';
-import { useDispatch } from 'react-redux';
 import Login from '../Login/Login';
 import Registration from '../Login/Registration';
 
 const Stack = createStackNavigator();
 
 const AuthStacks = () => {
-
-  const dispatch = useDispatch()
 
   return (
     <View style={styles.container}>

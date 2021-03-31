@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Text, View, TouchableHighlight, Modal, StyleSheet } from 'react-native';
 import { useSelector, useDispatch } from 'react-redux';
 import { Products } from '../components/HomeScreenComponents/Products'
+import { useNavigation } from '@react-navigation/native';
 import { addToCart } from '../redux/reducers/cartSlice'
 import { api } from '../api/api'
 import Loader from '../components/Loader';
@@ -14,6 +15,7 @@ const HomeScreen = () => {
   const token = useSelector((state) => state.tokenSlice.token)
 
   const dispatch = useDispatch()
+  const navigation = useNavigation();
 
   const addProductToCart = (product) => {
     dispatch(addToCart(product))
@@ -56,7 +58,7 @@ const HomeScreen = () => {
                 style={{ ...styles.openButton, backgroundColor: "#2196F3" }}
                 onPress={() => {
                   setModalVisible(!modalVisible);
-                  props.navigation.navigate('Cart');
+                  navigation.navigate('Cart');
                 }}
               >
                 <Text style={styles.textStyle}>Перейти в корзину</Text>

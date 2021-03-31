@@ -47,7 +47,6 @@ export const Product = ({ product }) => {
           title={'Удалить'}
           style={{ marginTop: 15 }}
           onPress={() => {
-            console.log('delete pressed')
             dispatch(removeFromCart(product.id))
           }}
         />
