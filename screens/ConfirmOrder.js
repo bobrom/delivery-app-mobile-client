@@ -1,182 +1,63 @@
-import * as WebBrowser from 'expo-web-browser';
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, ActivityIndicator, View, AsyncStorage, Image, Button, Modal, TouchableHighlight } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
-import { connect } from 'react-redux';
-import env from '../env';
+import { Text, View, Modal, TouchableHighlight, StyleSheet } from 'react-native';
+import { Products } from '../components/ConfirmOrderScreenComponents/Products'
+import { useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
+import { api } from '../api/api';
+import Loader from '../components/Loader';
 
-import { MonoText } from '../components/StyledText';
-
-function ConfirmOrderScreen(props) {
+const ConfirmOrderScreen = ({ route }) => {
   const [isLoading, setLoading] = useState(true);
   const [data, setData] = useState([]);
   const [modalVisible, setModalVisible] = useState(false);
-  function getCartProducts() {
-    fetch(env.BASE_URL + '/api/cart-products', {
-      method: 'GET',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        Authorization: 'Bearer ' + props.token
-      }
-    })
-      .then((response) => response.json())
-      .then((json) => {
-        setData(json)
-      })
-      .catch((error) => {
-        console.error(error);
-      })
-      .finally(() => setLoading(false));
-  }
+  const navigation = useNavigation();
+  const { address } = route.params
 
-  function createOrder(address) {
-    let ids = [];
-    props.cartProducts.forEach(product => {
-      for (let i = 0; i < product.amount; i++) {
-        ids.push(product.id);
-      }
-    });
-
-    fetch(env.BASE_URL + '/api/create-order', {
-      method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        Authorization: 'Bearer ' + props.token
-      },
-      body: JSON.stringify({
-        products: ids,
-        address: address
-      })
-    })
-      .then((response) => response.json())
-      .then((json) => {
-        props.clearCart();
-        props.addOrder(json);
-        setModalVisible(true);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
-  }
+  const token = useSelector((state) => state.tokenSlice.token)
 
   useEffect(() => {
-    getCartProducts();
+    api.getCartProductsRequest(token)
+      .then((json) => setData(json))
+      .finally(() => setLoading(false))
   }, []);
 
-  if (isLoading) {
-    return <ActivityIndicator />
-  } else {
-    return <View>
-      <Modal
-        animationType="slide"
-        transparent={true}
-        visible={modalVisible}
-        onRequestClose={() => {
-          Alert.alert("Modal has been closed.");
-        }}
-      >
-        <View style={styles.centeredView}>
-          <View style={styles.modalView}>
-            <Text style={styles.modalText}>Заказ успешно создан!</Text>
-            <TouchableHighlight
-              style={{ ...styles.openButton, backgroundColor: "#2196F3" }}
-              onPress={() => {
-                setModalVisible(!modalVisible);
-                props.navigation.navigate('Root');
-              }}
-            >
-              <Text style={styles.textStyle}>На главную</Text>
-            </TouchableHighlight>
+  return (
+    <Loader isLoading={isLoading}>
+      <View>
+        <Modal
+          animationType="slide"
+          transparent={true}
+          visible={modalVisible}
+          onRequestClose={() => {
+            Alert.alert("Modal has been closed.");
+          }}
+        >
+          <View style={styles.centeredView}>
+            <View style={styles.modalView}>
+              <Text style={styles.modalText}>Заказ успешно создан!</Text>
+              <TouchableHighlight
+                style={{ ...styles.openButton, backgroundColor: "#2196F3" }}
+                onPress={() => {
+                  setModalVisible(!modalVisible);
+                  navigation.navigate('Root');
+                }}
+              >
+                <Text style={styles.textStyle}>На главную</Text>
+              </TouchableHighlight>
+            </View>
           </View>
-        </View>
-      </Modal>
-      <Products products={data} navigation={props.navigation} address={props.route.params.address} createOrder={createOrder} />
-    </View>
-  }
+        </Modal>
+        <Products products={data} address={address} setModalVisible={setModalVisible} />
+      </View>
+    </Loader>
+  )
 }
 
 ConfirmOrderScreen.navigationOptions = {
   header: null,
 };
 
-
-function Products(props) {
-  let productsList = props.products.map(product => (
-    <Product product={product} />
-  ));
-  return <ScrollView>
-    {productsList}
-    <View style={styles.addressTextContainer}>
-      <Text style={styles.addressText}>Указанный вами адрес доставки: {props.address}</Text>
-    </View>
-    <View>
-      <Button
-        title={'Подтвердить заказ'}
-        onPress={() => {
-          props.createOrder(props.address)
-        }}
-      />
-    </View>
-  </ScrollView>
-}
-
-
-function Product({ product }) {
-  return (
-    <View style={styles.productContainer}>
-      <View style={styles.row}>
-        <View style={styles.col}>
-          <Image
-            source={{
-              uri: 'https://2f0b7309.ngrok.io/' + product.image,
-            }}
-            style={styles.productImage}
-          />
-        </View>
-        <View style={styles.col}>
-          <View style={styles.row}>
-            <View style={styles.col}>
-              <Text>{product.name}</Text>
-            </View>
-          </View>
-          <View style={styles.row}>
-            <View style={styles.col}>
-              <Text>Кол-во: {product.amount}</Text>
-            </View>
-          </View>
-          <View style={styles.row}>
-            <View style={styles.col}>
-              <Text>Цена: {product.price} Р</Text>
-            </View>
-          </View>
-          <View style={styles.row}>
-            <View style={styles.col}>
-              <Text>Всего: {product.price * product.amount} Р</Text>
-            </View>
-          </View>
-        </View>
-      </View>
-    </View>
-  );
-}
-
-function mapStateToProps(state) {
-  return {
-    cartProducts: state.cartProducts,
-    lastRefresh: state.lastRefresh,
-    token: state.token
-  }
-}
-
-function mapDispatchToProps(dispatch) {
-  return {
-    clearCart: (order) => dispatch({ type: 'CLEAR_CART' }),
-    addOrder: (order) => dispatch({ type: 'ADD_ORDER', order: order }),
-  }
-}
-export default connect(mapStateToProps, mapDispatchToProps)(ConfirmOrderScreen)
+export default ConfirmOrderScreen
 
 const styles = StyleSheet.create({
   productContainer: {

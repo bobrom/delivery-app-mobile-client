@@ -1,5 +1,4 @@
 import env from '../env';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const api = {
   loginRequest: async (email, password) => {
@@ -96,6 +95,59 @@ export const api = {
     }
     catch (error) {
       console.error(error);
+    }
+  },
+  getCartProductsRequest: async (token) => {
+    try {
+      const response = await fetch(env.BASE_URL + '/api/cart-products', {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + token
+        }
+      })
+      return await response.json()
+    }
+    catch (error) {
+      console.error(error)
+    }
+  },
+  createOrderRequest: async (token, ids, address) => {
+    try {
+      const response = await fetch(env.BASE_URL + '/api/create-order', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + token
+        },
+        body: JSON.stringify({
+          products: ids,
+          address: address
+        })
+      })
+      return await response.json()
+    }
+    catch (error) {
+      console.error(error)
+    }
+  },
+  addProductToCartRequest: async (token, id, amount) => {
+    try {
+      const response = await fetch(env.BASE_URL + '/api/add-to-cart/' + id + '/' + amount, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + token
+        }
+      })
+      const json = await response.json()
+      console.log(json)
+    }
+    catch (error) {
+      console.error(error)
     }
   }
 }

@@ -23,7 +23,8 @@ const { setToken, removeToken } = tokenSlice.actions
 
 export const logout = () => async (dispatch) => {
   try {
-    await api.logoutRequest()
+    const token = await AsyncStorage.getItem('authToken');
+    await api.logoutRequest(token)
     await AsyncStorage.setItem('authToken', (false).toString());
     dispatch(removeToken())
   } catch (error) {
@@ -36,7 +37,8 @@ export const getToken = () => async (dispatch) => {
     const token = await AsyncStorage.getItem('authToken');
     if (token) {
       const response = await api.getUserInfoRequest(token)
-      dispatch(setToken(response))
+      const json = await response.json()
+      dispatch(setToken(json))
     }
   } catch (error) {
     console.error(error);

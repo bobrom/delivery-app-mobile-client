@@ -1,15 +1,13 @@
-import * as WebBrowser from 'expo-web-browser';
-import React, { useEffect, useState } from 'react';
-import { Image, Platform, StyleSheet, Text, TouchableOpacity, View, TextInput, Button } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
-import { connect } from 'react-redux';
+import React, { useState } from 'react';
+import { useNavigation } from '@react-navigation/native';
+import { StyleSheet, Text, View, TextInput, Button } from 'react-native';
 
-import { MonoText } from '../components/StyledText';
-
-function CreateOrderScreen({ navigation }) {
+const CreateOrderScreen = () => {
   const [address, setAddress] = useState();
 
-  function onConfirm() {
+  const navigation = useNavigation();
+
+  const onConfirm = () => {
     navigation.navigate('ConfirmOrder', { address: address })
   }
 
@@ -28,7 +26,7 @@ function CreateOrderScreen({ navigation }) {
       <Button
         title={'Оформить заказ'}
         style={styles.input}
-        onPress={onConfirm.bind(this)}
+        onPress={onConfirm}
       />
     </View>
   );
@@ -36,20 +34,7 @@ function CreateOrderScreen({ navigation }) {
 CreateOrderScreen.navigationOptions = {
   header: null,
 };
-
-function mapStateToProps(state) {
-  return {
-    lastRefresh: state.lastRefresh,
-    token: state.token
-  }
-}
-
-function mapDispatchToProps(dispatch) {
-  return {
-
-  }
-}
-export default connect(mapStateToProps, mapDispatchToProps)(CreateOrderScreen)
+export default CreateOrderScreen
 
 const styles = StyleSheet.create({
   container: {

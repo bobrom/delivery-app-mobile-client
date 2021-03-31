@@ -3,7 +3,7 @@ import { Text, View, TouchableHighlight, Modal, StyleSheet } from 'react-native'
 import { useSelector, useDispatch } from 'react-redux';
 import { Products } from '../components/HomeScreenComponents/Products'
 import { useNavigation } from '@react-navigation/native';
-import { addToCart } from '../redux/reducers/cartSlice'
+import { addProductToCart } from '../redux/reducers/cartSlice'
 import { api } from '../api/api'
 import Loader from '../components/Loader';
 
@@ -17,8 +17,8 @@ const HomeScreen = () => {
   const dispatch = useDispatch()
   const navigation = useNavigation();
 
-  const addProductToCart = (product) => {
-    dispatch(addToCart(product))
+  const addProductToCartHandler = (product) => {
+    dispatch(addProductToCart(product))
     setModalVisible(true);
   }
 
@@ -66,7 +66,7 @@ const HomeScreen = () => {
             </View>
           </View>
         </Modal>
-        <Products addProductToCart={addProductToCart} products={data} />
+        <Products addProductToCart={addProductToCartHandler} products={data} />
       </View >
     </Loader>
   )

@@ -1,4 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
+import { api } from '../../api/api'
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const initialState = {
   cartProducts: [],
@@ -40,6 +42,19 @@ export const cartSlice = createSlice({
   },
 })
 
-export const { addToCart, removeFromCart } = cartSlice.actions
+export const { addToCart, removeFromCart, clearCart } = cartSlice.actions
+
+export const addProductToCart = (product) => async (dispatch) => {
+  try {
+    const token = await AsyncStorage.getItem('authToken');
+    if (token) {
+      await api.addProductToCartRequest(token, product.id, product.amount)
+      dispatch(addToCart(product))
+    }
+  }
+  catch (error) {
+    console.error(error)
+  }
+}
 
 export default cartSlice.reducer
