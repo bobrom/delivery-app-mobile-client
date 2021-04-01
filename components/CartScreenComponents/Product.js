@@ -1,7 +1,8 @@
 import React from 'react'
 import { useDispatch } from 'react-redux'
-import { StyleSheet, Text, View, Button, Image } from 'react-native';
-import { removeFromCart } from '../../redux/reducers/cartSlice'
+import { Text, View, Button, Image } from 'react-native';
+import { styles } from './productStyles'
+import { removeProductFromCart } from '../../redux/reducers/cartSlice'
 import env from '../../env'
 
 export const Product = ({ product }) => {
@@ -47,43 +48,10 @@ export const Product = ({ product }) => {
           title={'Удалить'}
           style={{ marginTop: 15 }}
           onPress={() => {
-            dispatch(removeFromCart(product.id))
+            dispatch(removeProductFromCart(product.id))
           }}
         />
       </View>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  productContainer: {
-    padding: 15,
-    margin: 15,
-    backgroundColor: '#fff',
-    alignItems: 'center'
-  },
-  row: {
-    flexDirection: 'row'
-  },
-  col: {
-
-  },
-  productImage: {
-    width: 100,
-    height: 100,
-  },
-  btnBlock: {
-    //display: 'block'
-  },
-  productName: {
-    //display: 'block'
-    //fontSize: 17,
-  },
-  productNum: {
-    //fontSize: 17,
-  },
-  productPrice: {
-    //display: 'block'
-    //fontSize: 17,
-  }
-});

@@ -16,6 +16,7 @@ const OrdersScreen = () => {
 
   return (
     <Loader isLoading={isLoading}>
+      {console.log(orders)}
       <Orders orders={orders} />
     </Loader>
   )

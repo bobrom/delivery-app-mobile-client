@@ -7,13 +7,12 @@ import Loader from './Loader'
 import { useDispatch, useSelector } from 'react-redux';
 
 function Main() {
-  const [isLoading, setLoading] = useState(false);
+  const [isLoading, setLoading] = useState(true);
 
   const dispatch = useDispatch()
   const token = useSelector((state) => state.tokenSlice.token)
 
   useEffect(() => {
-    setLoading(true)
     dispatch(getToken())
       .finally(() => setLoading(false))
   }, []);

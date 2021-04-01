@@ -11,7 +11,7 @@ export const tokenSlice = createSlice({
   initialState,
   reducers: {
     setToken(state, action) {
-      state.token = action.payload
+      state.token = action.payload === 'false' ? false : action.payload
     },
     removeToken(state) {
       state.token = false
@@ -19,13 +19,13 @@ export const tokenSlice = createSlice({
   },
 })
 
-const { setToken, removeToken } = tokenSlice.actions
+export const { setToken, removeToken } = tokenSlice.actions
 
 export const logout = () => async (dispatch) => {
   try {
     const token = await AsyncStorage.getItem('authToken');
     await api.logoutRequest(token)
-    await AsyncStorage.setItem('authToken', (false).toString());
+    await AsyncStorage.setItem('authToken', 'false');
     dispatch(removeToken())
   } catch (error) {
     console.error(error);
@@ -35,11 +35,8 @@ export const logout = () => async (dispatch) => {
 export const getToken = () => async (dispatch) => {
   try {
     const token = await AsyncStorage.getItem('authToken');
-    if (token) {
-      const response = await api.getUserInfoRequest(token)
-      const json = await response.json()
-      dispatch(setToken(json))
-    }
+    console.log(token)
+    dispatch(setToken(token))
   } catch (error) {
     console.error(error);
   }

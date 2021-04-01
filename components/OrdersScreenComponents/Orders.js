@@ -1,6 +1,7 @@
 import React from 'react'
 import { useNavigation } from '@react-navigation/core';
-import { Text, View, FlatList, Button, StyleSheet } from 'react-native';
+import { Text, View, FlatList, Button } from 'react-native';
+import { styles } from './ordersStyles'
 
 const statusTypes = {
   1: 'Принят',
@@ -32,22 +33,3 @@ export const Orders = ({ orders }) => {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingTop: 12
-  },
-  orderItem: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    padding: 10,
-  },
-  orderCol: {
-    flex: 2,
-  },
-  orderColAction: {
-    flex: 2,
-  }
-});

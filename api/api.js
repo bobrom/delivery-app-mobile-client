@@ -39,16 +39,6 @@ export const api = {
       console.error(error);
     }
   },
-  getUserInfoRequest: (token) => {
-    return fetch(env.BASE_URL + '/api/user', {
-      method: 'GET',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        Authorization: 'Bearer ' + token
-      }
-    })
-  },
   logoutRequest: async (token) => {
     try {
       const response = await fetch(env.BASE_URL + '/api/logout', {
@@ -115,6 +105,7 @@ export const api = {
   },
   createOrderRequest: async (token, ids, address) => {
     try {
+      console.log(ids, address)
       const response = await fetch(env.BASE_URL + '/api/create-order', {
         method: 'POST',
         headers: {
@@ -144,7 +135,38 @@ export const api = {
         }
       })
       const json = await response.json()
-      console.log(json)
+    }
+    catch (error) {
+      console.error(error)
+    }
+  },
+  removeProductFromCartRequest: async (token, id) => {
+    try {
+      const response = await fetch(env.BASE_URL + '/api/remove-from-cart/' + id, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + token
+        }
+      })
+      return await response.json()
+    }
+    catch (error) {
+      console.error(error)
+    }
+  },
+  getOrderRequest: async (token, id) => {
+    try {
+      const response = await fetch(env.BASE_URL + '/api/order/' + id, {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + token
+        }
+      })
+      return await response.json()
     }
     catch (error) {
       console.error(error)

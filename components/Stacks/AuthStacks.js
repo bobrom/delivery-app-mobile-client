@@ -1,10 +1,11 @@
 import React from 'react'
-import { Platform, StatusBar, View, Button, StyleSheet } from 'react-native';
+import { Platform, StatusBar, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
+import { styles } from './stacksStyles'
 import LinkingConfiguration from '../../navigation/LinkingConfiguration';
-import Login from '../Login/Login';
-import Registration from '../Login/Registration';
+import Login from '../AuthComponents/Login';
+import Registration from '../AuthComponents/Registration';
 
 const Stack = createStackNavigator();
 
@@ -22,15 +23,5 @@ const AuthStacks = () => {
     </View>
   )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-  },
-  logoutBtn: {
-    marginRight: 10
-  }
-});
 
 export default AuthStacks

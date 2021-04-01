@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux'
-import { Button, StyleSheet, View, Image, Text, TextInput } from 'react-native';
+import { Button, View, Image, Text, TextInput } from 'react-native';
+import { styles } from './loginStyles'
 import { useFocus } from '../../hooks/useFocus'
 import { useNavigation } from '@react-navigation/native';
-import { tokenSlice } from '../../redux/reducers/tokenSlice'
+import { setToken } from '../../redux/reducers/tokenSlice'
 import { api } from '../../api/api';
 import { storeData } from '../../helpers/storeData'
 
@@ -24,14 +25,11 @@ export const Login = () => {
                 if (json.errors) {
                     setError(json.message)
                 } else {
+                    console.log(json.token)
                     storeData(json.token);
-                    dispatch(tokenSlice.actions.setToken(json.token))
+                    dispatch(setToken(json.token))
                 }
             })
-    }
-
-    const toRegistration = () => {
-        navigation.navigate('Registration');
     }
 
     return (
@@ -75,7 +73,7 @@ export const Login = () => {
                 <Button
                     title={'Зарегистрироваться'}
                     buttonStyle={styles.input}
-                    onPress={toRegistration}
+                    onPress={() => navigation.navigate('Registration')}
                 />
             </View>
         </View>
@@ -83,40 +81,3 @@ export const Login = () => {
 }
 
 export default Login
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: '#000',
-    },
-    logoContainer: {
-        alignItems: 'center',
-        flexGrow: 1,
-        justifyContent: 'center'
-    },
-    formContainer: {
-        padding: 20
-    },
-    logo: {
-        width: 200,
-        height: 40,
-    },
-    title: {
-        color: '#fff',
-        marginTop: 10,
-        width: 160,
-        textAlign: 'center'
-    },
-    input: {
-        height: 40,
-        backgroundColor: 'rgba(255, 255, 255, 0.4)',
-        marginBottom: 10,
-        color: '#fff',
-        paddingHorizontal: 10
-    },
-    error: {
-        color: 'red',
-        marginBottom: 10,
-        textAlign: 'center'
-    }
-});

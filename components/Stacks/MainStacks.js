@@ -5,6 +5,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import CreateOrderScreen from '../../screens/CreateOrder';
 import ConfirmOrderScreen from '../../screens/ConfirmOrder';
 import OrderScreen from '../../screens/OrderScreen';
+import { styles } from './stacksStyles'
 import { logout } from '../../redux/reducers/tokenSlice'
 import BottomTabNavigator from '../../navigation/BottomTabNavigator';
 import LinkingConfiguration from '../../navigation/LinkingConfiguration';
@@ -82,15 +83,5 @@ const MainStacks = () => {
     </View>
   )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-  },
-  logoutBtn: {
-    marginRight: 10
-  }
-});
 
 export default MainStacks

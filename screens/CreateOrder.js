@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { StyleSheet, Text, View, TextInput, Button } from 'react-native';
+import { Text, View, TextInput, Button } from 'react-native';
+import { createOrderStyles as styles } from './screensStyles/screensStyles'
+import { DeliveryTypes } from '../components/CreateOrderComponents/DeliveryTypes'
 
 const CreateOrderScreen = () => {
   const [address, setAddress] = useState();
@@ -13,6 +15,7 @@ const CreateOrderScreen = () => {
 
   return (
     <View style={styles.container}>
+      <DeliveryTypes />
       <Text style={styles.text}>Введите адрес доставки</Text>
       <TextInput
         placeholder="Адрес"
@@ -36,19 +39,4 @@ CreateOrderScreen.navigationOptions = {
 };
 export default CreateOrderScreen
 
-const styles = StyleSheet.create({
-  container: {
-    padding: 20
-  },
-  text: {
-    fontSize: 18,
-    marginBottom: 20
-  },
-  input: {
-    height: 40,
-    backgroundColor: 'rgba(255, 255, 255, 0.8)',
-    marginBottom: 10,
-    color: '#000',
-    paddingHorizontal: 10
-  },
-});
+

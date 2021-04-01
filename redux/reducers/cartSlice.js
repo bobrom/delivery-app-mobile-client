@@ -57,4 +57,17 @@ export const addProductToCart = (product) => async (dispatch) => {
   }
 }
 
+export const removeProductFromCart = (id) => async (dispatch) => {
+  try {
+    const token = await AsyncStorage.getItem('authToken');
+    if (token) {
+      await api.removeProductFromCartRequest(token, id)
+      dispatch(removeFromCart(id))
+    }
+  }
+  catch (error) {
+    console.error(error)
+  }
+}
+
 export default cartSlice.reducer
