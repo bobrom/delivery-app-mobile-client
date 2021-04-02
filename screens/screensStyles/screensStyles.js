@@ -77,9 +77,14 @@ export const createOrderStyles = StyleSheet.create({
   container: {
     padding: 20
   },
+  view: {
+    marginBottom: 10,
+    marginTop: 10
+  },
   text: {
     fontSize: 18,
-    marginBottom: 20
+    marginBottom: 10,
+    marginTop: 10
   },
   input: {
     height: 40,
@@ -88,6 +93,10 @@ export const createOrderStyles = StyleSheet.create({
     color: '#000',
     paddingHorizontal: 10
   },
+  button: {
+    marginBottom: 10
+    // marginTop: 10,
+  }
 });
 
 export const homeScreenStyles = StyleSheet.create({

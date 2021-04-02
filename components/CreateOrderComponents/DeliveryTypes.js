@@ -2,8 +2,7 @@ import React, { useState } from 'react'
 import { Text, StyleSheet } from 'react-native'
 import { Picker } from '@react-native-picker/picker'
 
-export const DeliveryTypes = () => {
-  const [selectedType, setSelectedType] = useState();
+export const DeliveryTypes = ({ setSelectedType, selectedType }) => {
   return (
     <>
       <Text style={styles.text}>Выберите способ получения заказа:</Text>
