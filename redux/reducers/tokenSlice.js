@@ -35,7 +35,6 @@ export const logout = () => async (dispatch) => {
 export const getToken = () => async (dispatch) => {
   try {
     const token = await AsyncStorage.getItem('authToken');
-    console.log(token)
     dispatch(setToken(token))
   } catch (error) {
     console.error(error);

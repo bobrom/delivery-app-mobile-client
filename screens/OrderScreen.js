@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import Loader from '../components/Loader';
 import { api } from '../api/api';
-import { Product } from '../components/OrderScreenComponents/Product'
+import { Products } from '../components/OrderScreenComponents/Products'
 
 const statusTypes = {
   1: 'Принят',
@@ -29,11 +29,7 @@ const OrderScreen = ({ route }) => {
         <Text>Заказ №{data.id}</Text>
         <Text>Адрес доставки: {data.address}</Text>
         <Text>Статус заказа: {statusTypes[data.status]}</Text>
-        {
-          data.map(product => (
-            <Product key={product.id} product={product} />
-          ))
-        }
+        <Products products={data.products} />
         <Button title={'На главную'}
           onPress={() => navigation.navigate('Root')}
         />

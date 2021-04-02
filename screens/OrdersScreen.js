@@ -5,7 +5,7 @@ import { Orders } from '../components/OrdersScreenComponents/Orders'
 import Loader from '../components/Loader';
 
 const OrdersScreen = () => {
-  const [isLoading, setLoading] = useState(false);
+  const [isLoading, setLoading] = useState(true);
   const dispatch = useDispatch()
   const orders = useSelector((state) => state.ordersSlice.orders)
 
@@ -16,7 +16,6 @@ const OrdersScreen = () => {
 
   return (
     <Loader isLoading={isLoading}>
-      {console.log(orders)}
       <Orders orders={orders} />
     </Loader>
   )

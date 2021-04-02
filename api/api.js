@@ -105,7 +105,6 @@ export const api = {
   },
   createOrderRequest: async (token, ids, address) => {
     try {
-      console.log(ids, address)
       const response = await fetch(env.BASE_URL + '/api/create-order', {
         method: 'POST',
         headers: {
