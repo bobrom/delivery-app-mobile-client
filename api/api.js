@@ -103,7 +103,7 @@ export const api = {
       console.error(error)
     }
   },
-  createOrderRequest: async (token, ids, address) => {
+  createOrderRequest: async (token, ids, address, deliveryType, deliveryDate) => {
     try {
       const response = await fetch(env.BASE_URL + '/api/create-order', {
         method: 'POST',
@@ -114,7 +114,9 @@ export const api = {
         },
         body: JSON.stringify({
           products: ids,
-          address: address
+          address: address,
+          delivery_type: deliveryType,
+          delivery_date: deliveryDate
         })
       })
       return await response.json()
@@ -163,6 +165,21 @@ export const api = {
           Accept: 'application/json',
           'Content-Type': 'application/json',
           Authorization: 'Bearer ' + token
+        }
+      })
+      return await response.json()
+    }
+    catch (error) {
+      console.error(error)
+    }
+  },
+  getAllPickups: async () => {
+    try {
+      const response = await fetch(env.BASE_URL + '/api/pickups/', {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
         }
       })
       return await response.json()

@@ -28,6 +28,7 @@ const OrderScreen = ({ route }) => {
       <ScrollView>
         <Text>Заказ №{data.id}</Text>
         <Text>Адрес доставки: {data.address}</Text>
+        <Text>Тип доставки: {data.delivery_type}</Text>
         <Text>Статус заказа: {statusTypes[data.status]}</Text>
         <Products products={data.products} />
         <Button title={'На главную'}

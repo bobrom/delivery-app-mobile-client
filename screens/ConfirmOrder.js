@@ -12,7 +12,7 @@ const ConfirmOrderScreen = ({ route }) => {
   const [data, setData] = useState([]);
   const [modalVisible, setModalVisible] = useState(false);
   const navigation = useNavigation();
-  const { address } = route.params
+  const { address, deliveryType, deliveryDate } = route.params
 
   const token = useSelector((state) => state.tokenSlice.token)
 
@@ -48,7 +48,7 @@ const ConfirmOrderScreen = ({ route }) => {
             </View>
           </View>
         </Modal>
-        <Products products={data} address={address} setModalVisible={setModalVisible} />
+        <Products products={data} address={address} setModalVisible={setModalVisible} deliveryType={deliveryType} deliveryDate={deliveryDate} />
       </View>
     </Loader>
   )

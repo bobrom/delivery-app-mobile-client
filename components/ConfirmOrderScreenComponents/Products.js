@@ -5,19 +5,19 @@ import { styles } from './productStyles'
 import { Product } from './Product'
 import { createOrder } from '../../redux/reducers/ordersSlice'
 
-export const Products = ({ products, address, setModalVisible }) => {
+export const Products = ({ products, address, setModalVisible, deliveryType, deliveryDate }) => {
 
   const cartProducts = useSelector((state) => state.cartSlice.cartProducts)
   const dispatch = useDispatch()
 
-  function createOrderHandler(address) {
+  function createOrderHandler(address, deliveryType, deliveryDate) {
     let ids = [];
     cartProducts.forEach(product => {
       for (let i = 0; i < product.amount; i++) {
         ids.push(product.id);
       }
     });
-    dispatch(createOrder(ids, address))
+    dispatch(createOrder(ids, address, deliveryType, deliveryDate))
       .then(() => {
         setModalVisible(true);
       })
@@ -26,7 +26,7 @@ export const Products = ({ products, address, setModalVisible }) => {
   return (
     <ScrollView>
       {products.map(product => (
-        <Product product={product} />
+        <Product product={product} key={product.id} />
       ))}
       <View style={styles.addressTextContainer}>
         <Text style={styles.addressText}>Указанный вами адрес доставки: {address}</Text>
@@ -35,7 +35,7 @@ export const Products = ({ products, address, setModalVisible }) => {
         <Button
           title={'Подтвердить заказ'}
           onPress={() => {
-            createOrderHandler(address)
+            createOrderHandler(address, deliveryType, deliveryDate)
           }}
         />
       </View>

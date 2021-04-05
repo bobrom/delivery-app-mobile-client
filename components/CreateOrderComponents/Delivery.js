@@ -3,7 +3,7 @@ import { DateAndTimePicker } from './DateAndTimePicker'
 import { createOrderStyles as styles } from '../../screens/screensStyles/screensStyles'
 import { Text, TextInput, Button } from 'react-native';
 
-export const Delivery = ({ setAddress, onConfirm, address }) => {
+export const Delivery = ({ setAddress, onConfirm, address, setDeliveryDate }) => {
   const [isDisabled, setIsDisabled] = useState(false)
   return (
     <>
@@ -17,9 +17,9 @@ export const Delivery = ({ setAddress, onConfirm, address }) => {
         onChangeText={(address) => setAddress(address)}
         style={styles.input}
       />
-      <DateAndTimePicker setIsDisabled={setIsDisabled} />
+      <DateAndTimePicker setIsDisabled={setIsDisabled} setDeliveryDate={setDeliveryDate} />
       <Button
-        disabled={isDisabled}
+        disabled={isDisabled || !address}
         title={'Оформить заказ'}
         style={styles.input}
         onPress={onConfirm}

@@ -12,8 +12,8 @@ export const DeliveryTypes = ({ setSelectedType, selectedType }) => {
           setSelectedType(itemValue)
         }
         style={styles.picker}>
-        <Picker.Item label="Доставка" value="delivery" />
-        <Picker.Item label="Самовывоз" value="pickup" />
+        <Picker.Item label="Доставка" value="Доставка" />
+        <Picker.Item label="Самовывоз" value="Самовывоз" />
       </Picker>
     </>
   )

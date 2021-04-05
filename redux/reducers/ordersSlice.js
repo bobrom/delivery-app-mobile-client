@@ -35,11 +35,11 @@ export const getOrders = () => async (dispatch) => {
   }
 }
 
-export const createOrder = (ids, address) => async (dispatch) => {
+export const createOrder = (ids, address, deliveryType, deliveryDate) => async (dispatch) => {
   try {
     const token = await AsyncStorage.getItem('authToken');
     if (token) {
-      const json = await api.createOrderRequest(token, ids, address)
+      const json = await api.createOrderRequest(token, ids, address, deliveryType, deliveryDate)
       console.log(json)
       dispatch(clearCart())
       dispatch(addOrder(json))

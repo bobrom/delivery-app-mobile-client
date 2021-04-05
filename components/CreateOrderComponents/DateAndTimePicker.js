@@ -6,7 +6,7 @@ import moment from 'moment'
 import 'moment/locale/ru'
 moment.locale('ru')
 
-export const DateAndTimePicker = ({ setIsDisabled }) => {
+export const DateAndTimePicker = ({ setIsDisabled, setDeliveryDate }) => {
   const [date, setDate] = useState(new Date())
   const [minDate, setMinDate] = useState(new Date())
   const [maxDate, setMaxDate] = useState(new Date(moment(minDate).add(3, 'days')));
@@ -24,6 +24,7 @@ export const DateAndTimePicker = ({ setIsDisabled }) => {
       setIsDisabled(false)
     }
     setDate(currentDate);
+    setDeliveryDate(moment(currentDate).format('LLLL'))
   };
 
   const showMode = (currentMode) => {
@@ -34,7 +35,6 @@ export const DateAndTimePicker = ({ setIsDisabled }) => {
   return (
     <View>
       <View style={styles.view}>
-        {console.log(date)}
         <Text style={styles.text}>Дата доставки: {moment(date).format('LL')}</Text>
         <Button onPress={() => showMode('date')} title="Выбрать дату доставки" />
       </View>
