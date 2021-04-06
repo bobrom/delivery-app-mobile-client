@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Button, Platform, Text } from 'react-native';
-import { createOrderStyles as styles } from '../../screens/screensStyles/screensStyles'
+import { createOrderStyles as styles } from '../../../screens/screensStyles/screensStyles'
 import DateTimePicker from '@react-native-community/datetimepicker';
 import moment from 'moment'
 import 'moment/locale/ru'

@@ -96,6 +96,21 @@ export const createOrderStyles = StyleSheet.create({
   button: {
     marginBottom: 10
     // marginTop: 10,
+  },
+  picker: {
+    marginBottom: 10,
+  },
+  map: {
+    width: 280,
+    height: 200,
+    marginTop: 10,
+    marginBottom: 10,
+    marginLeft: 'auto',
+    marginRight: 'auto'
+  },
+  mapText: {
+    marginTop: 10,
+    marginBottom: 20
   }
 });
 

@@ -41,5 +41,4 @@ export const Products = ({ products, address, setModalVisible, deliveryType, del
       </View>
     </ScrollView>
   )
-
 }

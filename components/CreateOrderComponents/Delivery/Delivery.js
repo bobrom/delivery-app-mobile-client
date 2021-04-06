@@ -1,10 +1,15 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { DateAndTimePicker } from './DateAndTimePicker'
-import { createOrderStyles as styles } from '../../screens/screensStyles/screensStyles'
+import { createOrderStyles as styles } from '../../../screens/screensStyles/screensStyles'
 import { Text, TextInput, Button } from 'react-native';
 
 export const Delivery = ({ setAddress, onConfirm, address, setDeliveryDate }) => {
   const [isDisabled, setIsDisabled] = useState(false)
+
+  useEffect(() => {
+    setAddress('')
+  }, [])
+
   return (
     <>
       <Text style={styles.text}>Введите адрес доставки</Text>

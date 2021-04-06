@@ -1,6 +1,7 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Text, StyleSheet } from 'react-native'
 import { Picker } from '@react-native-picker/picker'
+import { createOrderStyles as styles } from '../../../screens/screensStyles/screensStyles'
 
 export const DeliveryTypes = ({ setSelectedType, selectedType }) => {
   return (
@@ -18,13 +19,3 @@ export const DeliveryTypes = ({ setSelectedType, selectedType }) => {
     </>
   )
 }
-
-export const styles = StyleSheet.create({
-  text: {
-    fontSize: 18,
-    marginBottom: 10
-  },
-  picker: {
-    marginBottom: 10,
-  }
-})
