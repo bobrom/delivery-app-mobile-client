@@ -11,6 +11,9 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     padding: 10,
   },
+  idCol: {
+    flex: 1
+  },
   orderCol: {
     flex: 2,
   },

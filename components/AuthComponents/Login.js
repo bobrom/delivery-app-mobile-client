@@ -29,7 +29,7 @@ export const Login = () => {
                     storeData(json.token);
                     dispatch(setToken(json.token))
                 }
-            })
+            }).catch((error) => console.error(error))
     }
 
     return (

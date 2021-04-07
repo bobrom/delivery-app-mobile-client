@@ -18,8 +18,11 @@ const ConfirmOrderScreen = ({ route }) => {
 
   useEffect(() => {
     api.getCartProductsRequest(token)
-      .then((json) => setData(json))
-      .finally(() => setLoading(false))
+      .then((json) =>
+        setData(json)
+      )
+      .then(() => setLoading(false))
+      .catch((error) => console.log(error))
   }, []);
 
   return (

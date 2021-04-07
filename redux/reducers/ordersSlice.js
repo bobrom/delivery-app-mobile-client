@@ -22,12 +22,13 @@ export const ordersSlice = createSlice({
 
 const { setOrders, addOrder } = ordersSlice.actions
 
-export const getOrders = () => async (dispatch) => {
+export const getOrders = (setLoading) => async (dispatch) => {
   try {
     const token = await AsyncStorage.getItem('authToken');
     if (token) {
       const json = await api.getOrdersRequest(token)
       dispatch(setOrders(json))
+      setLoading(false)
     }
   }
   catch (error) {

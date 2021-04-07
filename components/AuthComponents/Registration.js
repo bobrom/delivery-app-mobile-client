@@ -28,7 +28,7 @@ const Registration = () => {
                 } else {
                     navigation.navigate('Root');
                 }
-            })
+            }).catch((error) => console.error(error))
     }
 
     const goNextInput = (index) => {

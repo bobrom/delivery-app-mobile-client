@@ -28,8 +28,9 @@ const HomeScreen = () => {
       .then((json) => {
         setData(json)
       })
-      .then(() => {
-        setLoading(false)
+      .then(() => setLoading(false))
+      .catch((error) => {
+        console.error(error)
       })
   }, []);
 

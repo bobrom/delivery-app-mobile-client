@@ -16,10 +16,9 @@ export const Pickup = ({ setAddress, onConfirm, address }) => {
     api.getAllPickups()
       .then((json) => {
         setData(json)
-      })
-      .finally(() => {
         setIsLoading(false)
       })
+      .catch((error) => console.error(error))
     setAddress('')
   }, [])
 
