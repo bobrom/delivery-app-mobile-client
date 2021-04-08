@@ -1,5 +1,3 @@
-import { Platform } from "react-native"
-
 import active from "./active.env"
 
 const envs = {
@@ -11,7 +9,7 @@ const envs = {
   },
   dev: {
     // BASE_URL: "https://c74dd5350576.ngrok.io"
-    BASE_URL: "http://5a00c8acdc4d.ngrok.io"
+    BASE_URL: "http://86116cf4754c.ngrok.io"
   },
 };
 

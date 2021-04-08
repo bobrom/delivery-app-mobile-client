@@ -38,11 +38,14 @@ export const cartSlice = createSlice({
     },
     clearCart(state) {
       state.cartProducts = []
+    },
+    setProductToCart(state, action) {
+      state.cartProducts = action.payload
     }
   },
 })
 
-export const { addToCart, removeFromCart, clearCart } = cartSlice.actions
+export const { addToCart, removeFromCart, clearCart, setProductToCart } = cartSlice.actions
 
 export const addProductToCart = (product) => async (dispatch) => {
   try {
@@ -63,6 +66,20 @@ export const removeProductFromCart = (id) => async (dispatch) => {
     if (token) {
       await api.removeProductFromCartRequest(token, id)
       dispatch(removeFromCart(id))
+    }
+  }
+  catch (error) {
+    console.error(error)
+  }
+}
+
+export const getOrderProducts = (setIsLoading) => async (dispatch) => {
+  try {
+    const token = await AsyncStorage.getItem('authToken');
+    if (token) {
+      const response = await api.getCartProductsRequest(token)
+      dispatch(setProductToCart(response))
+      setIsLoading(false)
     }
   }
   catch (error) {

@@ -22,7 +22,6 @@ const CreateOrderScreen = () => {
 
   return (
     <View style={styles.container}>
-      {console.log(address)}
       <DeliveryTypes setSelectedType={setSelectedType} selectedType={selectedType} />
       {selectedType === 'Доставка' && (
         <Delivery

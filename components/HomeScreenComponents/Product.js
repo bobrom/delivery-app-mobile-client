@@ -1,6 +1,6 @@
 import React from 'react'
 import { Text, Image, View, TextInput, Button } from 'react-native';
-import { styles } from './productStyles'
+import { styles } from '../productStyles'
 import env from '../../env'
 
 export const Product = ({ product, addProductToCart }) => {

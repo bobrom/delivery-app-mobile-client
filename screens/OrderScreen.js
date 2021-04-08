@@ -21,20 +21,19 @@ const OrderScreen = ({ route }) => {
         setData(json)
       )
       .then(() => setLoading(false))
-      .catch((error) => console.log(error))
+      .catch((error) => console.error(error))
   }, []);
 
   return (
     <Loader isLoading={isLoading}>
       <ScrollView>
         <View style={styles.container}>
-          {console.log(data.products)}
           <Text style={styles.text}>Заказ №{data.id}</Text>
           <Text style={styles.text}>Адрес доставки: {data.address}</Text>
           <Text style={styles.text}>Тип доставки: {data.delivery_type}</Text>
           <Text style={styles.text}>Статус заказа: {statusTypes[data.status]}</Text>
           <View style={{ flex: 1 }}>
-            {data.status !== 4 && <Steps status={3 - 1} />}
+            {data.status !== 4 && <Steps status={data.status - 1} />}
             {/* {data.status !== 4 && <Steps status={data.status - 1} />} */}
           </View>
           <Products products={data.products} />

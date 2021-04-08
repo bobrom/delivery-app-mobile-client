@@ -5,41 +5,32 @@ export const styles = StyleSheet.create({
     padding: 15,
     margin: 15,
     backgroundColor: '#fff',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   row: {
     flexDirection: 'row'
   },
   col: {
-
+    flex: 1
   },
   productImage: {
     width: 100,
     height: 100,
+    marginTop: 0,
+    marginBottom: 10,
+    marginLeft: 'auto',
+    marginRight: 'auto'
   },
-  btnBlock: {
-    //display: 'block'
+  input: {
+    borderWidth: 1,
+    borderColor: '#808080',
+    textAlign: 'center'
   },
-  productName: {
-    //display: 'block'
-    //fontSize: 17,
-  },
-  productNum: {
-    //fontSize: 17,
-  },
-  productPrice: {
-    //display: 'block'
-    //fontSize: 17,
-  },
-  addressTextContainer: {
-    alignItems: 'center',
-    flexGrow: 1,
-    justifyContent: 'center',
-    marginBottom: 20
-  },
-  addressText: {
-    fontSize: 17,
-    textAlign: 'center',
+  centeredView: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: 22
   },
   modalView: {
     margin: 20,

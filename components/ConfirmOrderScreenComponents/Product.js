@@ -1,6 +1,6 @@
 import React from 'react'
 import { Text, View, Image } from 'react-native';
-import { styles } from './productStyles'
+import { styles } from '../../components/productStyles'
 import env from '../../env';
 
 

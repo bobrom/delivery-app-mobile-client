@@ -22,7 +22,7 @@ const ConfirmOrderScreen = ({ route }) => {
         setData(json)
       )
       .then(() => setLoading(false))
-      .catch((error) => console.log(error))
+      .catch((error) => console.error(error))
   }, []);
 
   return (

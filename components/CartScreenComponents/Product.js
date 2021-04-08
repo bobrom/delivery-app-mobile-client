@@ -1,7 +1,7 @@
 import React from 'react'
 import { useDispatch } from 'react-redux'
 import { Text, View, Button, Image } from 'react-native';
-import { styles } from './productStyles'
+import { styles } from '../../components/productStyles'
 import { removeProductFromCart } from '../../redux/reducers/cartSlice'
 import env from '../../env'
 

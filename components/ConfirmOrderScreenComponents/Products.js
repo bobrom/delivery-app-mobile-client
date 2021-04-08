@@ -1,7 +1,7 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Text, View, Button, ScrollView } from 'react-native';
-import { styles } from './productStyles'
+import { confirmOrderStyles as styles } from '../../screens/screensStyles/screensStyles'
 import { Product } from './Product'
 import { createOrder } from '../../redux/reducers/ordersSlice'
 
