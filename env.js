@@ -2,7 +2,7 @@ import active from "./active.env"
 
 const envs = {
   stage: {
-    BASE_URL: "http://delivery.presales.axetacloud.ru/"
+    BASE_URL: "http://delivery.presales.axetacloud.ru"
   },
   prod: {
     BASE_URL: "https://c74dd5350576.ngrok.io"
